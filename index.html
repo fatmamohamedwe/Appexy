@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appexy - Manage Your Activity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .gradient-blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        }
+        body.dark {
+            background-color: #020617;
+            color: #e2e8f0;
+        }
+        body.dark nav {
+            background-color: rgba(15, 23, 42, 0.96);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+        body.dark .bg-white {
+            background-color: #0f172a !important;
+        }
+        body.dark .bg-gray-50 {
+            background-color: #0f172a !important;
+        }
+        body.dark .bg-gray-100 {
+            background-color: #334155 !important;
+        }
+        body.dark .bg-gray-900 {
+            background-color: #111827 !important;
+        }
+        body.dark .border-gray-200 {
+            border-color: #334155 !important;
+        }
+        body.dark .border-gray-300 {
+            border-color: #475569 !important;
+        }
+        body.dark .text-gray-900,
+        body.dark .text-gray-700,
+        body.dark .text-gray-600,
+        body.dark .text-gray-500,
+        body.dark .text-gray-400,
+        body.dark .text-gray-300 {
+            color: #cbd5e1 !important;
+        }
+        body.dark .text-blue-600 {
+            color: #93c5fd !important;
+        }
+        body.dark .hover\:bg-blue-700:hover {
+            background-color: #1d4ed8 !important;
+        }
+        body.dark .hover\:border-gray-400:hover {
+            border-color: #64748b !important;
+        }
+        body.dark .bg-blue-600 {
+            background-color: #2563eb !important;
+        }
+        #darkModeToggle:checked + #darkModeTrack {
+            background-color: #3b82f6;
+        }
+        #darkModeToggle:checked + #darkModeTrack #darkModeThumb {
+            transform: translateX(1.375rem);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl font-bold text-blue-600">A</span>
+                <span class="text-3xl font-bold text-gray-900">PPEXY</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <label class="flex items-center cursor-pointer gap-3">
+                    <input id="darkModeToggle" type="checkbox" class="sr-only" />
+                    <div id="darkModeTrack" class="w-14 h-7 bg-gray-300 rounded-full transition relative">
+                        <div id="darkModeThumb" class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full transition-transform duration-300"></div>
+                    </div>
+                    <span id="darkModeLabel" class="text-gray-700 font-medium">Dark Mode</span>
+                </label>
+                <a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Login</a>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition font-medium">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                    Manage Your Activity <br /> <span class="text-blue-600">With Appexy</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Maecenas tempus, tellus eget condimentum rhoncus quam semper libero sit amet adipiscing sem neque sed ipsum nam quam nunc blandit vel luctus pulvinar.
+                </p>
+                <div class="flex gap-4">
+                    <button class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                        Get Started Today
+                    </button>
+                    <button class="border-2 border-gray-300 text-gray-900 px-8 py-3 rounded-lg hover:border-gray-400 transition font-semibold">
+                        Download App
+                    </button>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="images/hero-2-img.e00536899165fc0261f3.png" alt="Mobile app preview" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-sm font-semibold text-blue-600 mb-2">Our Features</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Smart Solutions For Busy People</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Sed ut perspiciatis unde omnis iste natus error voluptatem accusantium doloremque rem aperiam.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <div class="w-80 h-96 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="images/features-1.bc7b2e31dc2030c17a64.png" alt="App UI Dark Mode" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Discover your destination</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            On the other hand, we denounce with righteous indignation so blinded that they cannot.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 leading-relaxed">
+                            The wise therefore always holds in us matters to this principle a selection a rejects pleasures.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Sed perspiciatis omnis a natus error accusantium doloremque laudantium totam rem aperiam eaque ipsa quae illo inventore
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Et si quidem rerum facilis es expedita distinctio am libero tempore cum soluta nobis est.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-sm font-semibold text-blue-600 mb-2">Our Pricing</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Pricing Plan</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Sed ut perspiciatis unde omnis iste natus error voluptatem accusantium doloremque rem aperiam.
+                </p>
+            </div>
+
+            <!-- Pricing Toggle -->
+            <div class="flex justify-center gap-4 mb-12" id="billingToggle">
+                <button id="monthlyBtn" class="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold">Monthly</button>
+                <button id="yearlyBtn" class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200">Yearly</button>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="pricingCards">
+                <!-- Free Plan -->
+                <div data-plan="free" class="pricing-card bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-lg transition cursor-pointer">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Free</h3>
+                    <p class="text-3xl font-bold text-gray-900 mb-6">
+                        $<span class="plan-price" data-monthly="0.00" data-yearly="0.00">0.00</span>
+                        <span class="text-lg font-semibold text-gray-600 plan-period">/Month</span>
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            3 Projects
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            50GB Storage
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Unlimited Contacts
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            5 Domains
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Free Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+                        Choose Plan
+                    </button>
+                </div>
+
+                <!-- Standard Plan (Most Popular) -->
+                <div data-plan="standard" class="pricing-card selected bg-white border-2 border-blue-600 rounded-2xl p-8 relative transform scale-105 cursor-pointer transition">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Standard</h3>
+                    <p class="text-3xl font-bold text-gray-900 mb-6">
+                        $<span class="plan-price" data-monthly="29.00" data-yearly="290.00">29.00</span>
+                        <span class="text-lg font-semibold text-gray-600 plan-period">/Month</span>
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            10 Projects
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            1TB Storage
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Unlimited Contacts
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            12 Domains
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Free Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        Choose Plan
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div data-plan="enterprise" class="pricing-card bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-lg transition cursor-pointer">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                    <p class="text-3xl font-bold text-gray-900 mb-6">
+                        $<span class="plan-price" data-monthly="49.00" data-yearly="490.00">49.00</span>
+                        <span class="text-lg font-semibold text-gray-600 plan-period">/Month</span>
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            20 Projects
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            2.5TB Storage
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Unlimited Contacts
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            18 Domains
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <span class="w-5 h-5 bg-blue-100 rounded-full mr-3 flex items-center justify-center text-xs">✓</span>
+                            Free Support 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full border-2 border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+                        Choose Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-sm font-semibold text-blue-600 mb-2">Our Contact Us</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get in Touch</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Sed ut perspiciatis unde omnis iste natus error voluptatem accusantiumdoloremque rem aperiam.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">💬</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Say Hello!</h3>
+                            <p class="text-gray-600">Email</p>
+                            <p class="text-gray-900 font-semibold">wexy1@gmail.com</p>
+                            <p class="text-gray-900 font-semibold">wexy2@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">📱</span>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 mb-2">Phone</p>
+                            <p class="text-gray-900 font-semibold">(+01) 1234 5678 00</p>
+                            <p class="text-gray-900 font-semibold">(+01) 1234 5678 90</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="text-2xl">📍</span>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 mb-2">Address</p>
+                            <p class="text-gray-900 font-semibold">New York Office</p>
+                            <p class="text-gray-600">331 Maple Street, Monroe Avenue, CA 90017</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" placeholder="Your first name..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+                        <input type="text" placeholder="Your last name..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="email" placeholder="Your email..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+                        <input type="text" placeholder="Type phone number..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+                    </div>
+                    <input type="text" placeholder="Type subject..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+                    <textarea rows="5" placeholder="Type messages..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 resize-none"></textarea>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        Send Messages
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-4">WEXY</h3>
+                <p class="text-sm text-gray-400 mb-3">WEXY@gmail.com</p>
+                <p class="text-sm text-gray-400 mb-6">+2012-345-6789</p>
+                <p class="text-sm text-gray-400 uppercase tracking-[0.3em] mb-3">Follow Us</p>
+                <div class="flex gap-3 text-white text-xl">
+                    <a href="#" class="hover:text-blue-400">Fb</a>
+                    <a href="#" class="hover:text-blue-400">Ig</a>
+                    <a href="#" class="hover:text-blue-400">Tw</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">About Us</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Support Center</a></li>
+                    <li><a href="#" class="hover:text-white">Customer Support</a></li>
+                    <li><a href="#" class="hover:text-white">About Us</a></li>
+                    <li><a href="#" class="hover:text-white">Copyright</a></li>
+                    <li><a href="#" class="hover:text-white">Popular Campaign</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Our Information</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Return Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                    <li><a href="#" class="hover:text-white">Site Map</a></li>
+                    <li><a href="#" class="hover:text-white">Store Hours</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">My Account</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Press Inquiries</a></li>
+                    <li><a href="#" class="hover:text-white">Social Media Directories</a></li>
+                    <li><a href="#" class="hover:text-white">Images & B-roll</a></li>
+                    <li><a href="#" class="hover:text-white">Permissions</a></li>
+                    <li><a href="#" class="hover:text-white">Speaker Requests</a></li>
+                </ul>
+                <h4 class="text-lg font-semibold text-white mt-8 mb-4">Policy</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Application Security</a></li>
+                    <li><a href="#" class="hover:text-white">Software Principles</a></li>
+                    <li><a href="#" class="hover:text-white">Unwanted Software Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Responsible Supply Chain</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const darkToggle = document.getElementById('darkModeToggle');
+        const bodyEl = document.body;
+        const storedTheme = localStorage.getItem('theme');
+        const isDark = storedTheme === 'dark';
+
+        function updateTheme(dark) {
+            bodyEl.classList.toggle('dark', dark);
+            darkToggle.checked = dark;
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+        }
+
+        updateTheme(isDark);
+
+        darkToggle.addEventListener('change', () => {
+            updateTheme(darkToggle.checked);
+        });
+
+        const pricingCards = document.querySelectorAll('.pricing-card');
+        const monthlyBtn = document.getElementById('monthlyBtn');
+        const yearlyBtn = document.getElementById('yearlyBtn');
+        let currentBilling = 'monthly';
+
+        function updatePlanSelection(selectedCard) {
+            pricingCards.forEach(card => {
+                card.classList.remove('border-2', 'border-blue-600', 'transform', 'scale-105');
+                card.classList.add('border', 'border-gray-200');
+            });
+            selectedCard.classList.remove('border', 'border-gray-200');
+            selectedCard.classList.add('border-2', 'border-blue-600', 'transform', 'scale-105');
+        }
+
+        function updateBillingMode(mode) {
+            currentBilling = mode;
+            monthlyBtn.classList.toggle('bg-blue-600', mode === 'monthly');
+            monthlyBtn.classList.toggle('text-white', mode === 'monthly');
+            monthlyBtn.classList.toggle('bg-gray-100', mode !== 'monthly');
+            monthlyBtn.classList.toggle('text-gray-700', mode !== 'monthly');
+
+            yearlyBtn.classList.toggle('bg-blue-600', mode === 'yearly');
+            yearlyBtn.classList.toggle('text-white', mode === 'yearly');
+            yearlyBtn.classList.toggle('bg-gray-100', mode !== 'yearly');
+            yearlyBtn.classList.toggle('text-gray-700', mode !== 'yearly');
+
+            pricingCards.forEach(card => {
+                const priceEl = card.querySelector('.plan-price');
+                const periodEl = card.querySelector('.plan-period');
+                priceEl.textContent = priceEl.dataset[mode];
+                periodEl.textContent = mode === 'monthly' ? '/Month' : '/Year';
+            });
+        }
+
+        pricingCards.forEach(card => {
+            card.addEventListener('click', () => {
+                updatePlanSelection(card);
+            });
+        });
+
+        monthlyBtn.addEventListener('click', () => updateBillingMode('monthly'));
+        yearlyBtn.addEventListener('click', () => updateBillingMode('yearly'));
+
+        updateBillingMode(currentBilling);
+    </script>
+</body>
+</html>
